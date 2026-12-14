@@ -1,0 +1,83 @@
+/* Case study page styles.
+   Loaded after styles.css. Re-skins the existing case study markup
+   (inline styles included) to match the homepage, About and Work pages. */
+
+:root{
+  --paper:#F4F5F7;
+  --ink:#1E2A2F;
+  --muted:#55636A;
+  --blue:#1F6FB5;
+  --blue-soft:#E3F0FB;
+  --sage:#5E7F68;
+  --line:#DDE1E6;
+  --card-line:#C9CFD6;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--paper)}
+.site.pv{background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.pv img{max-width:100%}
+
+/* ---------- nav and contact ---------- */
+.pv-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.pv-nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+.pv-nav img{width:52px;height:52px;display:block}
+.pv-nav nav{display:flex;gap:8px}
+.pv-nav nav a{font-weight:500;padding:8px 16px;border-radius:999px;transition:background .2s}
+.pv-nav nav a:hover,.pv-nav nav a.current{background:var(--blue-soft)}
+.pv-nav nav a.cta{background:var(--ink);color:var(--paper)}
+.pv-nav nav a.cta:hover{background:var(--blue)}
+
+.pv-kicker,.pv .label{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sage)}
+.pv-contact{padding:96px 0 64px;text-align:center}
+.pv-contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 auto 32px;max-width:820px}
+.pv-contact h2 em{font-style:italic}
+.pv-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pv-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;border:1.5px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.pv-btn:hover{transform:translateY(-2px)}
+.pv-btn.primary{background:var(--ink);color:var(--paper)}
+.pv-btn.primary:hover{background:var(--blue);border-color:var(--blue)}
+.pv-btn.ghost:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.pv-foot{text-align:center;padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin-top:96px}
+
+/* ---------- typography ---------- */
+.pv [style*="Plus Jakarta"]{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em!important}
+/* small uppercase labels inside client graphics stay in the sans font */
+.pv [style*="text-transform:uppercase"][style*="Plus Jakarta"]{font-family:var(--sans)!important;letter-spacing:.06em!important}
+.pv .hero-title{font-family:var(--serif)!important;font-weight:400!important;font-size:clamp(40px,5.6vw,76px)!important;line-height:1.04!important;letter-spacing:-.025em!important;color:var(--ink)!important}
+.pv .h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 28px}
+.pv .h3{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.pv .h4{font-family:var(--serif);font-weight:600;font-size:20px}
+.pv .body,.pv .list{color:var(--muted)}
+.pv .list li::marker{color:var(--sage)}
+.pv strong{color:var(--ink)}
+.pv [style*="color:#3B4A56"]{color:var(--muted)!important}
+
+/* ---------- section dividers: thin gray line instead of thick black ---------- */
+.pv [style*="border-top:2px solid #12202B"]{border-top:1px solid var(--line)!important}
+
+/* ---------- light blue boxes become outlined cards ---------- */
+.pv [style*="background:#E3F0FB"],.pv [style*="background-color: #E3F0FB"]{background:transparent!important;border:1px solid var(--card-line);border-radius:24px!important}
+
+/* ---------- images and cards without colored backgrounds ---------- */
+.pv [style*="background-color: #ffffff"][style*="aspect-ratio"]{background:transparent!important}
+.pv .card-media{background:transparent!important;border-radius:24px!important;transition:transform .3s ease}
+.pv .card:hover .card-media{transform:translateY(-6px) rotate(-.6deg)}
+.pv .card:hover .card-title{text-decoration:none}
+.pv .card-title{font-family:var(--serif)!important}
+.pv .slide-frame{border-radius:24px}
+.pv .arr{background:#fff;border-color:var(--card-line)}
+.pv .arr:hover{background:var(--blue-soft);border-color:var(--blue)}
+
+/* ---------- gentle motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .pv .hero-title{animation:pvrise .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes pvrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:860px){
+  .pv-wrap{padding:0 20px}
+  .pv-nav nav a:not(.cta){padding:8px 10px}
+  .pv-contact{padding-top:64px}
+}

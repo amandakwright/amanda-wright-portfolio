@@ -6,89 +6,196 @@
 <title>About | Amanda Wright</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F5F7;      /* light gray background */
+  --ink:#1E2A2F;        /* main text */
+  --muted:#55636A;      /* secondary text */
+  --blue:#1F6FB5;       /* blue accent */
+  --blue-soft:#E3F0FB;
+  --sage:#5E7F68;       /* sage accent (small details) */
+  --line:#DDE1E6;
+  --card-line:#C9CFD6;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0}
+.nav img{width:52px;height:52px}
+.nav nav{display:flex;gap:8px}
+.nav nav a{font-weight:500;padding:8px 16px;border-radius:999px;transition:background .2s}
+.nav nav a:hover,.nav nav a.current{background:var(--blue-soft)}
+.nav nav a.cta{background:var(--ink);color:var(--paper)}
+.nav nav a.cta:hover{background:var(--blue)}
+
+/* shared type */
+.kicker{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sage)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,88px);line-height:1.02;letter-spacing:-.025em;margin:0 0 32px}
+h1 em{font-style:italic;color:var(--blue)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 40px;max-width:760px}
+h2 em{font-style:italic;color:inherit}
+.lede{font-size:21px;line-height:1.55;color:var(--muted);max-width:580px;margin:0 0 40px}
+.body{color:var(--muted);margin:0 0 20px;max-width:680px}
+.section{padding:112px 0 0}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;border:1.5px solid var(--ink);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:80px;align-items:center;padding:72px 0 0}
+.photo{border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* story */
+.story{display:grid;grid-template-columns:380px minmax(0,1fr);gap:80px;align-items:start}
+
+/* off the clock */
+.hobbies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.hobby{display:flex;align-items:center;gap:14px}
+.hobby .icon{font-size:30px;line-height:1;flex:none}
+.hobby b{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.25}
+
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.logo{aspect-ratio:3/2;background:#fff;border:1px solid var(--card-line);border-radius:20px;display:flex;align-items:center;justify-content:center;padding:28px}
+.logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+
+/* experience */
+.timeline{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .years{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.01em}
+.row .role{color:var(--muted)}
+.row .role strong{color:var(--ink);font-weight:600}
+.row .tag{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+
+/* footer */
+.contact{padding:128px 0 64px;text-align:center}
+.contact h2{margin:0 auto 32px;max-width:820px}
+.contact .btns{justify-content:center}
+.foot{text-align:center;padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin-top:96px}
+
+/* gentle motion */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @supports (animation-timeline:view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+
+/* mobile */
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:32px}
+  .story{grid-template-columns:1fr;gap:40px}
+  .photo{max-width:380px}
+  .section{padding-top:80px}
+  .hobbies,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:1fr;gap:4px}
+  .row .tag{justify-self:start;margin-top:6px}
+  .nav nav a:not(.cta){padding:8px 10px}
+}
+</style>
 </head>
 <body>
-<div class="site">
 
-<header class="pad" style="max-width:1200px;margin:0 auto;padding:28px 40px;box-sizing:border-box">
-<div class="nav-row" style="display:flex;align-items:center;justify-content:space-between;gap:24px">
-<a href="index.html" aria-label="Amanda Wright, home" style="display:inline-flex"><img src="images/27132ba17606718ee2338d03e7298d8b.png" alt="Amanda Wright" width="256" height="256" style="display:block;width:52px;height:52px"></a>
-<nav style="display:flex;align-items:center;gap:32px">
-<a class="nav-link" href="work.html" style="font-weight:500">work</a>
-<a class="nav-link" href="about.html" style="font-weight:500">about</a>
-<a class="nav-link" href="#contact" style="font-weight:500">contact me</a>
-</nav>
-</div>
+<div class="wrap">
+<header class="nav">
+  <a href="index.html" aria-label="Amanda Wright, home"><img src="images/27132ba17606718ee2338d03e7298d8b.png" alt="Amanda Wright" width="52" height="52"></a>
+  <nav>
+    <a href="work.html">work</a>
+    <a class="current" href="about.html" aria-current="page">about</a>
+    <a class="cta" href="#contact">say hi</a>
+  </nav>
 </header>
 
-<section class="pad" style="max-width:1200px;margin:0 auto;padding:72px 40px 96px;box-sizing:border-box">
-<div class="hero-grid about-split">
-<div>
-<h1 class="hero-title" style="color:#12202B;margin:0 0 28px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:64px;line-height:1.05;letter-spacing:-0.03em">About me</h1>
-<p style="margin:0 0 32px;max-width:560px;font-size:21px;line-height:1.55;color:#3B4A56">Hello! My name’s Amanda and I’m a UX Designer based in Boston, MA. I strive to make a difference in people’s lives by practicing empathy, understanding, and offering creative solutions. I’m currently working at USCIS on the Electronic Immigration System (ELIS).</p>
-<a href="index.html" style="display:inline-block;background:#1F6FB5;color:#ffffff;font-weight:500;padding:14px 28px;border-radius:999px">browse my work</a>
-</div>
-<div style="width:100%;max-width:320px;aspect-ratio:4/5;border-radius:16px;overflow:hidden"><img src="images/2190ff1a3ed9763d8d773438ffe69abc.jpg" alt="Amanda smiling in a blue jacket and knit hat in front of a waterfall" width="1080" height="720" style="display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%"></div>
-</div>
+<section class="hero">
+  <div>
+    <p class="kicker rise">About me</p>
+    <h1 class="rise d1">Hi, I'm <em>Amanda.</em></h1>
+    <p class="lede rise d2">I'm a UX Designer based in Boston, MA. I strive to make a difference in people's lives by practicing empathy, understanding, and offering creative solutions. I'm currently working at USCIS on the Electronic Immigration System (ELIS).</p>
+    <div class="btns rise d3">
+      <a class="btn primary" href="work.html">See my work</a>
+      <a class="btn ghost" href="#experience">My experience ↓</a>
+    </div>
+  </div>
+  <div class="photo rise d2"><img src="images/2190ff1a3ed9763d8d773438ffe69abc.jpg" alt="Amanda smiling in a blue jacket and knit hat in front of a waterfall" width="1080" height="720" style="object-position:62% 50%"></div>
 </section>
 
-<section class="pad" style="max-width:1200px;margin:0 auto;padding:0 40px 96px;box-sizing:border-box">
-<div style="border-top:2px solid #12202B;padding-top:32px">
-<div class="story-grid about-split">
-<div style="width:100%;max-width:320px;aspect-ratio:4/5;border-radius:16px;overflow:hidden"><img src="images/978429970ec607d13a71d901a8d1a8bb.jpg" alt="Amanda smiling at a canyon overlook at sunset" width="1000" height="1000" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>
-<div>
-<h2 class="h2">My story</h2>
-<p class="body">As a registered nurse who mainly cared for patients undergoing cancer treatment, I felt immense joy whenever I positively impacted an individual’s life. One of the main reasons I became a UX Designer is to be able to impact lives on an even greater scale. I have learned to use the skills I acquired as a nurse to design usable products with a human-centered approach.</p>
-<p class="body">The world continues to become more connected through the internet and technology, so we must focus on finding the positive ways that different groups of people can be brought together. Recent events have shown us that collectively we can make a difference by working together and learning from one another.</p>
-<p class="body">As a UX Designer, I focus on understanding users through research which includes real-world data, empathizing with user needs, and conversations that lead to impactful insights. Having a foundation of understanding allows my designs to have the greatest impact. This belief is a continuation of my practice of holistic nursing that I developed while working in healthcare.</p>
-<h3 class="h3">When I am not designing</h3>
-<p class="body">When I am not designing, I enjoy spending time fixing up my 100+ year old house, baking yummy treats, propagating plants, or reading lots of books.</p>
-</div>
-</div>
-</div>
+<section class="section">
+  <div class="story">
+    <div class="photo reveal"><img src="images/978429970ec607d13a71d901a8d1a8bb.jpg" alt="Amanda smiling at a canyon overlook at sunset" width="1000" height="1000"></div>
+    <div>
+      <p class="kicker reveal">My story</p>
+      <h2 class="reveal">From the bedside <em>to the screen</em></h2>
+      <p class="body reveal">As a registered nurse who mainly cared for patients undergoing cancer treatment, I felt immense joy whenever I positively impacted an individual's life. One of the main reasons I became a UX Designer is to be able to impact lives on an even greater scale. I have learned to use the skills I acquired as a nurse to design usable products with a human-centered approach.</p>
+      <p class="body reveal">The world continues to become more connected through the internet and technology, so we must focus on finding the positive ways that different groups of people can be brought together. Recent events have shown us that collectively we can make a difference by working together and learning from one another.</p>
+      <p class="body reveal">As a UX Designer, I focus on understanding users through research which includes real-world data, empathizing with user needs, and conversations that lead to impactful insights. Having a foundation of understanding allows my designs to have the greatest impact. This belief is a continuation of my practice of holistic nursing that I developed while working in healthcare.</p>
+    </div>
+  </div>
 </section>
 
-<section class="pad" style="max-width:1200px;margin:0 auto;padding:0 40px 112px;box-sizing:border-box">
-<div style="border-top:2px solid #12202B;padding-top:32px">
-<h2 class="h2">Clients I've worked with</h2>
-<div class="client-grid">
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><img src="images/605f8a3f2fd0ee435e8d6a286fc3b6e8.png" alt="Michigan Medicine, University of Michigan logo" width="941" height="116" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box"><img src="images/3093a641af5261ede231dfd6ecef261c.webp" alt="Tufts Medicine logo" width="1024" height="512" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><img src="images/f77532d8015316c0ae53e9b54a4452bf.png" alt="Sutter Health logo" width="1132" height="258" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><img src="images/76418ef8b2b47361df4d29f2dab3b064.png" alt="Children's Hospital of Philadelphia logo" width="539" height="114" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><img src="images/c05474ae678af237630cdaace8dcfa6a.png" alt="St. Louis Children's Hospital, BJC HealthCare logo" width="367" height="153" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><img src="images/6a387f758a67286896c21a2b203e873c.png" alt="Community Health Network logo" width="600" height="146" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><img src="images/3a8964b2f733fb57b8b268f4d32a33b6.png" alt="SCORE logo: for the life of your business" width="934" height="304" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-<div><div style="aspect-ratio:3/2;background:#ffffff;border:1px solid #D5DDE3;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:36px;box-sizing:border-box"><img src="images/221481a2a73f9d553af2b5735ace1125.png" alt="Perkins Coie logo" width="1014" height="409" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div></div>
-</div>
-</div>
+<section class="section">
+  <p class="kicker reveal">Off the clock</p>
+  <h2 class="reveal">When I'm not designing, <em>I'm probably fixing something.</em></h2>
+  <div class="hobbies reveal">
+    <div class="hobby"><span class="icon">🏠</span><b>Restoring my 100+ year old house</b></div>
+    <div class="hobby"><span class="icon">🧁</span><b>Baking yummy treats</b></div>
+    <div class="hobby"><span class="icon">🌿</span><b>Propagating way too many plants</b></div>
+    <div class="hobby"><span class="icon">📚</span><b>Reading lots of books</b></div>
+  </div>
 </section>
 
-<section class="pad" style="max-width:1200px;margin:0 auto;padding:0 40px 112px;box-sizing:border-box">
-<div style="border-top:2px solid #12202B;padding-top:32px">
-<h2 class="h2">My experience</h2>
-<div>
-<div class="tl"><p style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">2021 - Present</p><p style="margin:0;color:#3B4A56">Experience Strategist at <strong style="color:#1F6FB5;font-weight:500">Phase2 Technology</strong></p></div>
-<div class="tl"><p style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">2020 - 2021</p><p style="margin:0;color:#3B4A56">Design bootcamp at <strong style="color:#1F6FB5;font-weight:500">Designlab</strong></p></div>
-<div class="tl"><p style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">2018 - 2020</p><p style="margin:0;color:#3B4A56">Clinical Research Nurse at <strong style="color:#1F6FB5;font-weight:500">City of Hope</strong></p></div>
-<div class="tl"><p style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">2016 - 2018</p><p style="margin:0;color:#3B4A56">Registered Nurse at <strong style="color:#1F6FB5;font-weight:500">Tufts Medical Center</strong></p></div>
-<div class="tl"><p style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">2014 - 2016</p><p style="margin:0;color:#3B4A56">Patient Care Assistant at <strong style="color:#1F6FB5;font-weight:500">Brigham and Women's Hospital</strong></p></div>
-</div>
-</div>
+<section class="section">
+  <p class="kicker reveal">Clients</p>
+  <h2 class="reveal">Organizations I've <em>worked with</em></h2>
+  <div class="clients">
+    <div class="logo reveal"><img src="images/605f8a3f2fd0ee435e8d6a286fc3b6e8.png" alt="Michigan Medicine, University of Michigan logo" width="941" height="116"></div>
+    <div class="logo reveal" style="padding:20px"><img src="images/3093a641af5261ede231dfd6ecef261c.webp" alt="Tufts Medicine logo" width="1024" height="512"></div>
+    <div class="logo reveal"><img src="images/f77532d8015316c0ae53e9b54a4452bf.png" alt="Sutter Health logo" width="1132" height="258"></div>
+    <div class="logo reveal"><img src="images/76418ef8b2b47361df4d29f2dab3b064.png" alt="Children's Hospital of Philadelphia logo" width="539" height="114"></div>
+    <div class="logo reveal"><img src="images/c05474ae678af237630cdaace8dcfa6a.png" alt="St. Louis Children's Hospital, BJC HealthCare logo" width="367" height="153"></div>
+    <div class="logo reveal"><img src="images/6a387f758a67286896c21a2b203e873c.png" alt="Community Health Network logo" width="600" height="146"></div>
+    <div class="logo reveal"><img src="images/3a8964b2f733fb57b8b268f4d32a33b6.png" alt="SCORE logo: for the life of your business" width="934" height="304"></div>
+    <div class="logo reveal" style="padding:40px"><img src="images/221481a2a73f9d553af2b5735ace1125.png" alt="Perkins Coie logo" width="1014" height="409"></div>
+  </div>
 </section>
 
-<footer id="contact" style="background:#FFFFFF;color:#1F6FB5">
-<div class="pad" style="max-width:1200px;margin:0 auto;padding:48px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
-<h2 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:28px;letter-spacing:-0.02em">Contact me</h2>
-<div style="display:flex;gap:32px">
-<a class="nav-link" href="mailto:mandakwright@gmail.com" style="font-weight:700">email</a>
-<a class="nav-link" href="https://www.linkedin.com/in/amandauxdesign/" target="_blank" rel="noopener noreferrer" style="font-weight:700">linkedin</a>
-</div>
-</div>
-</footer>
+<section id="experience" class="section">
+  <p class="kicker reveal">Experience</p>
+  <h2 class="reveal">Where I've <em>been</em></h2>
+  <div class="timeline">
+    <div class="row reveal"><span class="years">2021 – Present</span><span class="role">Experience Strategist at <strong>Phase2 Technology</strong></span><span class="tag">UX</span></div>
+    <div class="row reveal"><span class="years">2020 – 2021</span><span class="role">Design bootcamp at <strong>Designlab</strong></span><span class="tag">UX</span></div>
+    <div class="row reveal"><span class="years">2018 – 2020</span><span class="role">Clinical Research Nurse at <strong>City of Hope</strong></span><span class="tag">Nursing</span></div>
+    <div class="row reveal"><span class="years">2016 – 2018</span><span class="role">Registered Nurse at <strong>Tufts Medical Center</strong></span><span class="tag">Nursing</span></div>
+    <div class="row reveal"><span class="years">2014 – 2016</span><span class="role">Patient Care Assistant at <strong>Brigham and Women's Hospital</strong></span><span class="tag">Nursing</span></div>
+  </div>
+</section>
 
+<section id="contact" class="contact">
+  <p class="kicker reveal">Contact</p>
+  <h2 class="reveal">Let's build something <em>that matters</em>.</h2>
+  <div class="btns reveal">
+    <a class="btn primary" href="mailto:mandakwright@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/amandauxdesign/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </div>
+  <div class="foot">© 2026 Amanda Wright</div>
+</section>
 </div>
 </body>
 </html>
